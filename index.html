@@ -3,76 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>⚡ Premium Task Hub</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>⚡ TaskStream Elite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --bg-glass: rgba(255, 255, 255, 0.85);
-            --primary: #4f46e5;
-            --text-dark: #1e1b4b;
-            --shadow: 0 10px 30px rgba(0,0,0,0.06);
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --bg-body: #f8fafc;
+            --bg-card: rgba(255, 255, 255, 0.8);
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --border: rgba(226, 232, 240, 0.8);
+            --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-        body { background: linear-gradient(135deg, #f5f7ff 0%, #e4ecff 100%); color: var(--text-dark); min-height: 100vh; padding-bottom: 50px; }
-        
-        /* Glassmorphism Auth Screen */
-        .auth-container { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
-        .auth-card { background: var(--bg-glass); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.5); padding: 40px; border-radius: 24px; box-shadow: var(--shadow); width: 100%; max-width: 400px; text-align: center; }
-        
-        /* Top Navigation Bar */
-        .navbar { background: var(--bg-glass); backdrop-filter: blur(10px); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.4); box-shadow: var(--shadow); position: sticky; top: 0; z-index: 100; }
-        .brand { font-size: 20px; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 8px; }
-        
-        /* Main Layout Dashboard */
+
+        .dark-mode {
+            --bg-body: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.7);
+            --text-main: #f1f5f9;
+            --text-sub: #94a3b8;
+            --border: rgba(51, 65, 85, 0.5);
+            --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; transition: background 0.3s, color 0.3s; }
+        body { background: var(--bg-body); color: var(--text-main); min-height: 100vh; }
+
+        /* Navigation */
+        .navbar { background: var(--bg-card); backdrop-filter: blur(12px); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+        .brand { font-size: 22px; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 10px; }
+        .nav-actions { display: flex; gap: 15px; align-items: center; }
+
+        /* Dashboard Stats */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .stat-card { background: var(--bg-card); padding: 20px; border-radius: 20px; border: 1px solid var(--border); text-align: center; box-shadow: var(--shadow); }
+        .stat-value { font-size: 24px; font-weight: 800; color: var(--primary); }
+        .stat-label { font-size: 12px; font-weight: 600; color: var(--text-sub); text-transform: uppercase; }
+
+        /* Task Controls */
         .dashboard { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
-        .controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px; }
-        .filters { display: flex; gap: 10px; }
-        .filter-btn { background: white; border: 1px solid #e2e8f0; padding: 8px 16px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; font-size: 14px; }
-        .filter-btn.active, .filter-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
-        
-        /* Modern Task Creation Inputs */
-        .task-form { background: white; padding: 25px; border-radius: 20px; box-shadow: var(--shadow); margin-bottom: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; align-items: end; }
-        .input-group { display: flex; flex-direction: column; gap: 5px; }
-        .input-group label { font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase; }
-        input, textarea, select { padding: 12px; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 14px; outline: none; transition: 0.2s; width: 100%; }
-        input:focus, textarea:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15); }
-        
-        /* Beautiful Colourful Task Grid Cards */
-        .task-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
-        .task-card { background: white; border-radius: 20px; padding: 20px; box-shadow: var(--shadow); border-left: 6px solid #cbd5e1; transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; position: relative; }
-        .task-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
-        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-        .tag { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 8px; text-transform: uppercase; }
-        .task-title { font-size: 16px; font-weight: 700; color: #1e1b4b; margin-bottom: 8px; }
-        .task-desc { font-size: 13px; color: #64748b; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 15px; }
-        .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f1f5f9; padding-top: 12px; font-size: 12px; font-weight: 600; color: #64748b; }
-        
-        /* Action Elements */
-        .btn { background: var(--primary); color: white; font-weight: 600; padding: 12px 24px; border: none; border-radius: 12px; cursor: pointer; display: flex; align-items: center; gap: 8px; justify-content: center; transition: 0.2s; }
-        .btn:hover { opacity: 0.9; }
-        .btn-danger { background: #ef4444; }
-        .btn-success { background: #10b981; }
-        
-        /* Micro-interactions: Task Detailed Modal Popup */
-        .modal { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; padding: 20px; z-index: 1000; }
-        .modal-content { background: white; padding: 30px; border-radius: 24px; width: 100%; max-width: 500px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); position: relative; }
-        .close-modal { position: absolute; top: 20px; right: 20px; font-size: 20px; cursor: pointer; color: #94a3b8; }
-        
-        /* Notification Alert Badge */
-        .alert-urgent { animation: pulse 1.5s infinite; background: #fee2e2 !important; border-color: #ef4444 !important; }
-        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); } 100% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); } }
-        
-        /* --- CUSTOM SITE-INNOTIFICATIONS (TOASTS) --- */
-        .toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
-        .toast { background: white; padding: 16px 20px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 12px; min-width: 300px; max-width: 400px; transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); border-left: 6px solid #cbd5e1; }
-        .toast.show { transform: translateX(0); }
-        .toast-success { border-left-color: #10b981; color: #064e3b; background: #ecfdf5; }
-        .toast-error { border-left-color: #ef4444; color: #7f1d1d; background: #fef2f2; }
-        .toast-warning { border-left-color: #f59e0b; color: #78350f; background: #fffbeb; }
-        .toast-info { border-left-color: #3b82f6; color: #1e3a8a; background: #eff6ff; }
-        .toast i { font-size: 20px; }
-        .toast-text { font-size: 14px; font-weight: 600; line-height: 1.4; }
+        .search-bar { background: var(--bg-card); border: 1px solid var(--border); padding: 12px 20px; border-radius: 15px; width: 100%; margin-bottom: 25px; color: var(--text-main); font-size: 15px; }
+
+        .task-form { background: var(--bg-card); padding: 25px; border-radius: 24px; border: 1px solid var(--border); margin-bottom: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; align-items: end; box-shadow: var(--shadow); }
+        .input-group label { font-size: 12px; font-weight: 700; color: var(--text-sub); margin-bottom: 5px; display: block; }
+        input, select, textarea { background: var(--bg-body); border: 1px solid var(--border); color: var(--text-main); padding: 12px; border-radius: 12px; width: 100%; outline: none; }
+
+        /* Task Cards */
+        .task-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 25px; }
+        .task-card { background: var(--bg-card); border-radius: 24px; padding: 25px; border: 1px solid var(--border); position: relative; box-shadow: var(--shadow); border-top: 5px solid var(--primary); }
+        .task-title { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+        .progress-container { background: #e2e8f0; height: 8px; border-radius: 10px; margin: 15px 0; overflow: hidden; }
+        .progress-bar { background: var(--primary); height: 100%; transition: width 0.4s; }
+
+        /* Buttons */
+        .btn { padding: 12px 20px; border-radius: 12px; border: none; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: 0.2s; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-ghost { background: transparent; color: var(--text-main); border: 1px solid var(--border); }
+
+        /* Toast & Modal */
+        .toast-container { position: fixed; top: 20px; right: 20px; z-index: 1000; }
+        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(5px); display: none; justify-content: center; align-items: center; z-index: 1000; }
+        .modal-content { background: var(--bg-card); padding: 30px; border-radius: 24px; width: 90%; max-width: 500px; border: 1px solid var(--border); }
 
         .hidden { display: none !important; }
     </style>
@@ -81,293 +73,173 @@
 
     <div id="toastContainer" class="toast-container"></div>
 
-    <div id="authScreen" class="auth-container">
-        <div class="auth-card">
-            <div style="font-size: 40px; color: var(--primary); margin-bottom: 15px;"><i class="fa-solid fa-shield-halved"></i></div>
-            <h2 style="margin-bottom: 10px;">Enter Hub Password</h2>
-            <p style="color: #64748b; font-size: 14px; margin-bottom: 25px;">Provide the access key to manage your tasks securely.</p>
-            <input type="password" id="masterPassword" placeholder="••••••••" style="text-align: center; font-size: 18px; margin-bottom: 20px;">
-            <button class="btn" style="width: 100%;" onclick="verifyAccess()">Unlock Workspace</button>
+    <!-- Auth Screen -->
+    <div id="authScreen" style="display: flex; justify-content: center; align-items: center; min-height: 100vh;">
+        <div class="modal-content" style="text-align: center;">
+            <h2 style="margin-bottom: 20px;">Unlock Workspace</h2>
+            <input type="password" id="masterPassword" placeholder="Enter Access Key" style="text-align: center; margin-bottom: 20px;">
+            <button class="btn btn-primary" style="width: 100%;" onclick="verifyAccess()">Access Dashboard</button>
         </div>
     </div>
 
+    <!-- Main Workspace -->
     <div id="appWorkspace" class="hidden">
         <nav class="navbar">
-            <div class="brand"><i class="fa-solid fa-cube"></i> TaskStream Pro</div>
-            <button class="filter-btn" onclick="logout()"><i class="fa-solid fa-lock"></i> Lock App</button>
+            <div class="brand"><i class="fa-solid fa-bolt-lightning"></i> TaskStream Elite</div>
+            <div class="nav-actions">
+                <button class="btn btn-ghost" onclick="toggleDarkMode()"><i class="fa-solid fa-moon"></i></button>
+                <button class="btn btn-ghost" onclick="logout()"><i class="fa-solid fa-lock"></i> Lock</button>
+            </div>
         </nav>
 
         <main class="dashboard">
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-value" id="totalTasks">0</div><div class="stat-label">Total Tasks</div></div>
+                <div class="stat-card"><div class="stat-value" id="completedTasks">0</div><div class="stat-label">Completed</div></div>
+                <div class="stat-card"><div class="stat-value" id="pendingTasks">0</div><div class="stat-label">Pending</div></div>
+            </div>
+
+            <!-- Task Creator -->
             <div class="task-form">
                 <div class="input-group" style="grid-column: span 2;">
                     <label>Task Title</label>
-                    <input type="text" id="taskTitle" placeholder="What needs to be done?">
+                    <input type="text" id="taskTitle" placeholder="e.g. Design Landing Page">
                 </div>
                 <div class="input-group">
-                    <label>Due Date</label>
-                    <input type="date" id="taskDate">
-                </div>
-                <div class="input-group">
-                    <label>Card Theme</label>
+                    <label>Priority Color</label>
                     <select id="taskColor">
-                        <option value="#4f46e5">🍇 Royal Indigo</option>
-                        <option value="#0ea5e9">🐳 Sky Blue</option>
-                        <option value="#10b981">🌿 Emerald Mint</option>
-                        <option value="#f59e0b">🍊 Amber Sun</option>
+                        <option value="#6366f1">Indigo</option>
+                        <option value="#10b981">Emerald</option>
+                        <option value="#f59e0b">Amber</option>
+                        <option value="#ef4444">Rose</option>
                     </select>
                 </div>
                 <div class="input-group" style="grid-column: span 3;">
-                    <label>Description Details</label>
-                    <textarea id="taskDesc" rows="1" placeholder="Add helpful references, notes or sub-steps..."></textarea>
+                    <label>Description</label>
+                    <textarea id="taskDesc" rows="1" placeholder="Details..."></textarea>
                 </div>
-                <button class="btn" onclick="createNewTask()"><i class="fa-solid fa-plus"></i> Add</button>
+                <button class="btn btn-primary" onclick="createNewTask()"><i class="fa-solid fa-plus"></i> Add Task</button>
             </div>
 
-            <div class="controls">
-                <div class="filters">
-                    <button class="filter-btn active" onclick="filterTasks('All', this)">All</button>
-                    <button class="filter-btn" onclick="filterTasks('Pending', this)">Pending</button>
-                    <button class="filter-btn" onclick="filterTasks('Completed', this)">Completed</button>
-                    <button class="filter-btn" onclick="filterTasks('Urgent', this)">🚨 Urgent</button>
-                </div>
-                <div style="font-size: 14px; font-weight: 600; color: #64748b;" id="taskCounter">Loading cloud data...</div>
-            </div>
+            <!-- Search & Filter -->
+            <input type="text" class="search-bar" id="searchTask" placeholder="🔍 Search tasks by title..." oninput="renderGrid()">
 
             <div class="task-grid" id="taskGrid"></div>
         </main>
     </div>
 
+    <!-- Details Modal -->
     <div id="detailModal" class="modal">
         <div class="modal-content">
-            <span class="close-modal" onclick="closeModal()">&times;</span>
-            <div id="modalTag" class="tag" style="width: max-content; margin-bottom: 15px;"></div>
-            <h2 id="modalTitle" style="margin-bottom: 15px;"></h2>
-            <p id="modalDesc" style="color: #475569; line-height: 1.6; margin-bottom: 25px; white-space: pre-line;"></p>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 14px; font-weight: 600;">
-                <span id="modalDate" style="color: #64748b;"></span>
-                <span id="modalStatus"></span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalDesc" style="margin: 15px 0; color: var(--text-sub);"></p>
+            <div class="progress-container"><div id="modalProgress" class="progress-bar"></div></div>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn btn-primary" onclick="markDone()">Complete Task</button>
+                <button class="btn btn-ghost" onclick="deleteTask()">Delete</button>
+                <button class="btn btn-ghost" onclick="closeModal()">Close</button>
             </div>
-            <div style="display: flex; gap: 10px; justify-content: flex-end;" id="modalActions"></div>
         </div>
     </div>
 
     <script>
-        // CRITICAL DATABASE ENDPOINTS
-        const BACKEND_URL = "https://script.google.com/macros/s/AKfycbws9n6HZEWbuv57A1lNCFcXFz2_0i8UxtAkttYqJGvDGhpnpOPl8lA7FBFN8Epu9ObG/exec"; 
+        const BACKEND_URL = "YOUR_APPS_SCRIPT_URL"; 
         const PASS_KEY = "2003120"; 
-
-        let allTasks = [];
-        let activeFilter = 'All';
+        let allTasks = JSON.parse(localStorage.getItem('tasks')) || [];
         let selectedTaskId = null;
 
-        // CUSTOM TOAST NOTIFICATION ENGINE
-        function showNotification(message, type = 'info') {
-            const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-            toast.className = `toast toast-${type}`;
-            
-            let icon = '<i class="fa-solid fa-info-circle"></i>';
-            if (type === 'success') icon = '<i class="fa-solid fa-circle-check"></i>';
-            if (type === 'error') icon = '<i class="fa-solid fa-circle-exclamation"></i>';
-            if (type === 'warning') icon = '<i class="fa-solid fa-triangle-exclamation"></i>';
-
-            toast.innerHTML = `${icon} <div class="toast-text">${message}</div>`;
-            container.appendChild(toast);
-
-            // Smooth Slide In Animation
-            setTimeout(() => toast.classList.add('show'), 100);
-
-            // Auto Remove after 4 seconds
-            setTimeout(() => {
-                toast.classList.remove('show');
-                setTimeout(() => toast.remove(), 400);
-            }, 4000);
-        }
-
-        // AUTHENTICATION LOGIC
+        // Verify Access
         function verifyAccess() {
-            const input = document.getElementById('masterPassword').value;
-            if(input === PASS_KEY) {
+            if(document.getElementById('masterPassword').value === PASS_KEY) {
                 document.getElementById('authScreen').classList.add('hidden');
                 document.getElementById('appWorkspace').classList.remove('hidden');
-                showNotification("Workspace Unlocked Successfully!", "success");
-                fetchTasks();
-            } else {
-                showNotification("❌ Unauthorized Access Code!", "error");
+                renderGrid();
             }
         }
 
-        // Trigger login when user presses 'Enter' key
-        document.getElementById('masterPassword').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') verifyAccess();
-        });
-
-        function logout() {
-            document.getElementById('masterPassword').value = '';
-            document.getElementById('authScreen').classList.remove('hidden');
-            document.getElementById('appWorkspace').classList.add('hidden');
-            showNotification("Workspace Locked Securely.", "info");
+        // Dark Mode Toggle
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
         }
 
-        // FETCH SYNC WITH GOOGLE SHEETS
-        async function fetchTasks() {
-            document.getElementById('taskCounter').innerText = "Syncing with cloud...";
-            try {
-                let response = await fetch(BACKEND_URL, {
-                    method: "POST",
-                    body: JSON.stringify({ action: "getTasks" })
-                });
-                let result = await response.json();
-                if(result.status === "success") {
-                    allTasks = result.data;
-                    renderGrid();
-                    checkUpcomingDeadlines();
-                }
-            } catch(e) {
-                console.error("Cloud syncing failed", e);
-                document.getElementById('taskCounter').innerText = "Offline Mode Active";
-                showNotification("Failed to sync with cloud database.", "error");
-            }
-        }
-
-        // RENDER PREMIUM CARDS VISUALLY
+        // Render Dashboard
         function renderGrid() {
             const grid = document.getElementById('taskGrid');
+            const search = document.getElementById('searchTask').value.toLowerCase();
             grid.innerHTML = '';
-            let filtered = allTasks;
 
-            if (activeFilter === 'Pending') filtered = allTasks.filter(t => t.status === 'Pending');
-            if (activeFilter === 'Completed') filtered = allTasks.filter(t => t.status === 'Completed');
-            if (activeFilter === 'Urgent') {
-                filtered = allTasks.filter(t => {
-                    if(t.status === 'Completed' || t.dueDate === 'no date') return false;
-                    let diff = new Date(t.dueDate) - new Date();
-                    return diff > 0 && diff < (2 * 24 * 60 * 60 * 1000); // 48 Hours left
-                });
-            }
+            let filtered = allTasks.filter(t => t.title.toLowerCase().includes(search));
 
-            document.getElementById('taskCounter').innerText = `${filtered.length} items organized`;
+            // Update Stats
+            document.getElementById('totalTasks').innerText = allTasks.length;
+            document.getElementById('completedTasks').innerText = allTasks.filter(t => t.status === 'Completed').length;
+            document.getElementById('pendingTasks').innerText = allTasks.filter(t => t.status !== 'Completed').length;
 
             filtered.forEach(task => {
-                let isUrgent = false;
-                if(task.status !== 'Completed' && task.dueDate !== 'no date') {
-                    let diff = new Date(task.dueDate) - new Date();
-                    if(diff > 0 && diff < (2 * 24 * 60 * 60 * 1000)) isUrgent = true;
-                }
-
+                const progress = task.status === 'Completed' ? 100 : 30;
                 let card = document.createElement('div');
-                card.className = `task-card ${isUrgent ? 'alert-urgent' : ''}`;
-                card.style.borderLeftColor = task.color;
-                card.setAttribute('onclick', `openDetailedView('${task.id}')`);
-
+                card.className = 'task-card';
+                card.style.borderTopColor = task.color;
+                card.onclick = () => openModal(task.id);
                 card.innerHTML = `
-                    <div class="card-header">
-                        <span class="tag" style="background:${task.color}20; color:${task.color}">${task.status}</span>
-                        ${isUrgent ? '<span style="color:#ef4444; font-size:12px; font-weight:700;"><i class="fa-solid fa-triangle-exclamation"></i> URGENT</span>':''}
-                    </div>
                     <div class="task-title">${task.title}</div>
-                    <div class="task-desc">${task.desc || 'No added descriptions.'}</div>
-                    <div class="card-footer">
-                        <span><i class="fa-regular fa-calendar"></i> ${task.dueDate && task.dueDate !== 'no date' ? task.dueDate.split('T')[0] : 'Open Schedule'}</span>
-                        <span style="color:${task.status==='Completed'?'#10b981':''}">${task.status === 'Completed' ? 'Finished ✓' : 'Active'}</span>
+                    <div style="font-size: 12px; color: var(--text-sub)">${task.status}</div>
+                    <div class="progress-container">
+                        <div class="progress-bar" style="width: ${progress}%; background: ${task.color}"></div>
                     </div>
                 `;
                 grid.appendChild(card);
             });
         }
 
-        // INTERACTIVE DETAILED OVERLAY VIEW
-        function openDetailedView(id) {
-            selectedTaskId = id;
-            let task = allTasks.find(t => t.id == id);
-            if(!task) return;
-
-            document.getElementById('modalTitle').innerText = task.title;
-            document.getElementById('modalDesc').innerText = task.desc || "No comprehensive description provided.";
-            document.getElementById('modalDate').innerHTML = `<i class="fa-regular fa-calendar"></i> Deadline: ${task.dueDate && task.dueDate !== 'no date' ? task.dueDate.split('T')[0] : 'Open Schedule'}`;
+        async function createNewTask() {
+            const title = document.getElementById('taskTitle').value;
+            if(!title) return;
             
-            let tag = document.getElementById('modalTag');
-            tag.innerText = task.status;
-            tag.style.background = `${task.color}20`;
-            tag.style.color = task.color;
+            const newTask = {
+                id: Date.now(),
+                title: title,
+                desc: document.getElementById('taskDesc').value,
+                color: document.getElementById('taskColor').value,
+                status: 'Pending'
+            };
 
-            let actionArea = document.getElementById('modalActions');
-            actionArea.innerHTML = `
-                <button class="btn btn-danger" onclick="deleteExistingTask('${task.id}')"><i class="fa-solid fa-trash"></i> Delete</button>
-                ${task.status === 'Pending' ? `<button class="btn btn-success" onclick="toggleStatus('${task.id}', 'Completed')"><i class="fa-solid fa-check"></i> Mark Done</button>` : `<button class="btn" style="background:#64748b;" onclick="toggleStatus('${task.id}', 'Pending')">Re-open Task</button>`}
-            `;
+            allTasks.push(newTask);
+            saveAndRender();
+            // Sync with GS (Backend call here)
+        }
 
+        function openModal(id) {
+            selectedTaskId = id;
+            const task = allTasks.find(t => t.id === id);
+            document.getElementById('modalTitle').innerText = task.title;
+            document.getElementById('modalDesc').innerText = task.desc || 'No description';
+            document.getElementById('modalProgress').style.width = task.status === 'Completed' ? '100%' : '30%';
             document.getElementById('detailModal').style.display = 'flex';
         }
 
         function closeModal() { document.getElementById('detailModal').style.display = 'none'; }
 
-        // ENGINE: DATA MANIPULATION FUNCTIONS
-        async function createNewTask() {
-            let title = document.getElementById('taskTitle').value;
-            let date = document.getElementById('taskDate').value || 'no date';
-            let color = document.getElementById('taskColor').value;
-            let desc = document.getElementById('taskDesc').value;
-
-            if(!title) { 
-                showNotification("Task title cannot be empty!", "warning");
-                return; 
-            }
-
-            let newTask = { action: "addTask", id: Date.now(), title: title, dueDate: date, color: color, desc: desc };
-            
-            // Optimistic UX Update
-            allTasks.push({id: newTask.id, title: title, dueDate: date, color: color, desc: desc, status: "Pending"});
-            renderGrid();
-            showNotification("New task created locally!", "success");
-            
-            document.getElementById('taskTitle').value = '';
-            document.getElementById('taskDesc').value = '';
-
-            await fetch(BACKEND_URL, { method: "POST", body: JSON.stringify(newTask) });
-            fetchTasks();
-        }
-
-        async function toggleStatus(id, newStatus) {
+        function markDone() {
+            const task = allTasks.find(t => t.id === selectedTaskId);
+            task.status = 'Completed';
+            saveAndRender();
             closeModal();
-            let task = allTasks.find(t => t.id == id);
-            if(task) task.status = newStatus;
-            renderGrid();
-            showNotification(`Task status updated to ${newStatus}`, "info");
-
-            await fetch(BACKEND_URL, { method: "POST", body: JSON.stringify({ action: "updateStatus", id: id, status: newStatus }) });
-            fetchTasks();
         }
 
-        async function deleteExistingTask(id) {
+        function deleteTask() {
+            allTasks = allTasks.filter(t => t.id !== selectedTaskId);
+            saveAndRender();
             closeModal();
-            allTasks = allTasks.filter(t => t.id != id);
-            renderGrid();
-            showNotification("Task deleted from layout.", "warning");
-
-            await fetch(BACKEND_URL, { method: "POST", body: JSON.stringify({ action: "deleteTask", id: id }) });
-            fetchTasks();
         }
 
-        function filterTasks(type, element) {
-            activeFilter = type;
-            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-            element.classList.add('active');
+        function saveAndRender() {
+            localStorage.setItem('tasks', JSON.stringify(allTasks));
             renderGrid();
         }
 
-        // CUSTOM SITE-INNOTIFICATIONS FOR DEADLINES
-        function checkUpcomingDeadlines() {
-            allTasks.forEach(task => {
-                if(task.status !== 'Completed' && task.dueDate !== 'no date') {
-                    let diff = new Date(task.dueDate) - new Date();
-                    // වෙලාව පැය 24 කට වඩා අඩු නම් site එක ඇතුළෙන්ම notification එකක් දෙනවා
-                    if(diff > 0 && diff < (24 * 60 * 60 * 1000)) {
-                        showNotification(`⏰ "${task.title}" deadline is in less than 24 hours!`, "warning");
-                    }
-                }
-            });
-        }
+        function logout() { location.reload(); }
     </script>
 </body>
 </html>
